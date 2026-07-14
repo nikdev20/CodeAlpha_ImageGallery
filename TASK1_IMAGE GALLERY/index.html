@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Declares HTML5 -->
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the website responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Image Gallery</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Heading -->
+    <h1>Responsive Image Gallery</h1>
+
+    <!-- ==========================
+         Category Filter Buttons
+         ========================== -->
+    <div class="buttons">
+
+        <!-- Shows all images -->
+        <button onclick="filterSelection('all')">All</button>
+
+        <!-- Shows only Nature images -->
+        <button onclick="filterSelection('nature')">Nature</button>
+
+        <!-- Shows only Animal images -->
+        <button onclick="filterSelection('animals')">Animals</button>
+
+        <!-- Shows only City images -->
+        <button onclick="filterSelection('city')">City</button>
+
+    </div>
+
+    <!-- ==========================
+         Image Gallery Section
+         ========================== -->
+
+    <div class="gallery">
+
+        <!--
+            gallery-item = Common class for all images
+            nature = Category class
+            openLightbox(0) = Opens first image
+        -->
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+             class="gallery-item nature"
+             onclick="openLightbox(0)">
+
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e"
+             class="gallery-item nature"
+             onclick="openLightbox(1)">
+
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d"
+             class="gallery-item animals"
+             onclick="openLightbox(2)">
+
+        <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13"
+             class="gallery-item animals"
+             onclick="openLightbox(3)">
+
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df"
+             class="gallery-item city"
+             onclick="openLightbox(4)">
+
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000"
+             class="gallery-item city"
+             onclick="openLightbox(5)">
+
+    </div>
+
+
+    <!-- ==========================
+         Lightbox
+         ========================== -->
+
+    <div id="lightbox">
+
+        <!-- Close Button -->
+        <span class="close"
+              onclick="closeLightbox()">&times;</span>
+
+        <!-- Previous Image Button -->
+        <button class="prev"
+                onclick="changeImage(-1)">
+            &#10094;
+        </button>
+
+        <!-- Selected Image appears here -->
+        <img id="lightbox-img">
+
+        <!-- Next Image Button -->
+        <button class="next"
+                onclick="changeImage(1)">
+            &#10095;
+        </button>
+
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
